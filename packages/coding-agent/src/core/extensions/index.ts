@@ -86,6 +86,8 @@ export type {
 	InputSource,
 	KeybindingsManager,
 	LoadExtensionsResult,
+	LoadedContextFile,
+	LoadedResources,
 	LsToolCallEvent,
 	LsToolResultEvent,
 	// Events - Message

@@ -56,6 +56,7 @@ import type {
 	SessionEntry,
 	SessionManager,
 } from "../session-manager.js";
+import type { Skill } from "../skills.js";
 import type { SlashCommandInfo } from "../slash-commands.js";
 import type { SourceInfo } from "../source-info.js";
 import type { BuildSystemPromptOptions } from "../system-prompt.js";
@@ -292,6 +293,24 @@ export interface CompactOptions {
 	onError?: (error: Error) => void;
 }
 
+/** Loaded context file (AGENTS.md, etc.) */
+export interface LoadedContextFile {
+	/** Absolute path to the context file */
+	path: string;
+	/** File content */
+	content: string;
+}
+
+/** Structured information about resources loaded into the context */
+export interface LoadedResources {
+	/** Context files (AGENTS.md, etc.) loaded into the system prompt */
+	contextFiles: LoadedContextFile[];
+	/** Skills available in this session */
+	skills: Skill[];
+	/** Full options used to build the system prompt */
+	systemPromptOptions: BuildSystemPromptOptions;
+}
+
 /**
  * Context passed to extension event handlers.
  */
@@ -324,6 +343,8 @@ export interface ExtensionContext {
 	compact(options?: CompactOptions): void;
 	/** Get the current effective system prompt. */
 	getSystemPrompt(): string;
+	/** Get structured information about loaded resources (context files, skills, etc.) */
+	getLoadedResources(): LoadedResources;
 }
 
 /**
@@ -1500,6 +1521,7 @@ export interface ExtensionContextActions {
 	getContextUsage: () => ContextUsage | undefined;
 	compact: (options?: CompactOptions) => void;
 	getSystemPrompt: () => string;
+	getLoadedResources: () => LoadedResources;
 }
 
 /**

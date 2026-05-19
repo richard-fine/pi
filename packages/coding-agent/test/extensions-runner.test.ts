@@ -78,6 +78,7 @@ describe("ExtensionRunner", () => {
 		getContextUsage: () => undefined,
 		compact: () => {},
 		getSystemPrompt: () => "",
+		getLoadedResources: () => ({ contextFiles: [], skills: [], systemPromptOptions: { cwd: "" } }),
 	};
 
 	describe("shortcut conflicts", () => {

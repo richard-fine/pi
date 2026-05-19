@@ -93,6 +93,8 @@ export type {
 	InputSource,
 	KeybindingsManager,
 	LoadExtensionsResult,
+	LoadedContextFile,
+	LoadedResources,
 	LsToolCallEvent,
 	MessageRenderer,
 	MessageRenderOptions,

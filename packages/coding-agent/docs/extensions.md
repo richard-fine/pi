@@ -971,6 +971,44 @@ pi.on("before_agent_start", (event, ctx) => {
 });
 ```
 
+### ctx.getLoadedResources()
+
+Returns structured information about resources loaded into the context, without requiring parsing of the system prompt string.
+
+```typescript
+interface LoadedResources {
+  contextFiles: Array<{ path: string; content: string }>; // AGENTS.md files etc.
+  skills: Skill[];                                         // Loaded skills
+  systemPromptOptions: BuildSystemPromptOptions;           // Full build options
+}
+```
+
+Useful for extensions that need to inspect or display what's loaded:
+
+```typescript
+pi.registerCommand("context-info", {
+  description: "Show loaded context resources",
+  handler: async (args, ctx) => {
+    const resources = ctx.getLoadedResources();
+    
+    // Access context files directly
+    for (const file of resources.contextFiles) {
+      console.log(`${file.path}: ${file.content.length} chars`);
+    }
+    
+    // Access skills
+    for (const skill of resources.skills) {
+      console.log(`${skill.name}: ${skill.description}`);
+    }
+    
+    // Full system prompt options
+    console.log(`Tools: ${resources.systemPromptOptions.selectedTools?.join(", ")}`);
+  },
+});
+```
+
+The same information is available in the `before_agent_start` event via `event.systemPromptOptions`, but `ctx.getLoadedResources()` provides access from any context (commands, other events, tools).
+
 ## ExtensionCommandContext
 
 Command handlers receive `ExtensionCommandContext`, which extends `ExtensionContext` with session control methods. These are only available in commands because they can deadlock if called from event handlers.

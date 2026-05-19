@@ -58,6 +58,7 @@ import {
 	ExtensionRunner,
 	type ExtensionUIContext,
 	type InputSource,
+	type LoadedResources,
 	type MessageEndEvent,
 	type MessageStartEvent,
 	type MessageUpdateEvent,
@@ -742,6 +743,15 @@ export class AgentSession {
 	/** Current effective system prompt (includes any per-turn extension modifications) */
 	get systemPrompt(): string {
 		return this.agent.state.systemPrompt;
+	}
+
+	/** Get structured information about loaded resources (context files, skills, etc.) */
+	getLoadedResources(): LoadedResources {
+		return {
+			contextFiles: this._baseSystemPromptOptions.contextFiles ?? [],
+			skills: this._baseSystemPromptOptions.skills ?? [],
+			systemPromptOptions: this._baseSystemPromptOptions,
+		};
 	}
 
 	/** Current retry attempt (0 if not retrying) */
@@ -2235,6 +2245,11 @@ export class AgentSession {
 					})();
 				},
 				getSystemPrompt: () => this.systemPrompt,
+				getLoadedResources: () => ({
+					contextFiles: this._baseSystemPromptOptions.contextFiles ?? [],
+					skills: this._baseSystemPromptOptions.skills ?? [],
+					systemPromptOptions: this._baseSystemPromptOptions,
+				}),
 			},
 			{
 				registerProvider: (name, config) => {
